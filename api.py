@@ -1,8 +1,24 @@
 from fastapi import FastAPI
-from fastapi.responses import HTMLResponse
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import time
-from typing import Dict, List
+from typing import Dict, List, Tuple
+
+# ... [Keep your SovereignSentryEngine class exactly the same] ...
+
+# Initialize API
+app = FastAPI(title="Sovereign Sentry API")
+
+# The Secure Bridge (CORS)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://sovereignsentrycc.framer.website"], # Locks access ONLY to your Framer site
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# ... [Keep your @app.post("/analyze") endpoint exactly the same] ...
 
 # 1. The Core Engine
 class SovereignSentryEngine:
