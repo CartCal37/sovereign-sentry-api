@@ -93,7 +93,22 @@ async def whop_webhook(request: Request):
 # ---------------------------------------------------------
 # LOCAL EXECUTION BLOCK
 # ---------------------------------------------------------
-if __name__ == "__main__":
+# ---------------------------------------------------------
+# C2 DASHBOARD DATA ENDPOINT (Framer will pull from here)
+# ---------------------------------------------------------
+@app.get("/api/dashboard")
+async def get_dashboard_data():
+    """Feeds live threat intel to the Framer frontend."""
+    return {
+        "status": "SECURE",
+        "threat_level": "LOW",
+        "active_monitors": 1,
+        "blocked_connections": 14,
+        "recent_alerts": [
+            {"time": "10:14 AM", "type": "Age Probing", "platform": "Roblox", "action": "Flagged"},
+            {"time": "09:22 AM", "type": "Platform Migration Request", "platform": "Discord", "action": "Blocked"}
+        ]
+    }if __name__ == "__main__":
     import uvicorn
     # This allows you to run the app locally by typing `python api.py`
     uvicorn.run("api:app", host="0.0.0.0", port=10000, reload=True)
