@@ -4,6 +4,7 @@ import time
 from typing import List, Dict, Any, Optional
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.responses import HTMLResponse, PlainTextResponse, Response
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 # Initialize the FastAPI Application
@@ -13,6 +14,15 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# --- SECURITY CLEARANCE (CORS) ---
+# This allows your Framer website to fetch data from this Render server
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://sovereignsentrycc.framer.website", "*"], # The * allows local testing too
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # ---------------------------------------------------------
 # ROOT ENDPOINT (The Command & Control Dashboard UI)
 # ---------------------------------------------------------
