@@ -108,7 +108,7 @@ async def get_dashboard_data():
             {"time": "10:14 AM", "type": "Age Probing", "platform": "Roblox", "action": "Flagged"},
             {"time": "09:22 AM", "type": "Platform Migration Request", "platform": "Discord", "action": "Blocked"}
         ]
-    }if __name__ == "__main__":
+    if __name__ == "__main__":
     import uvicorn
     # This allows you to run the app locally by typing `python api.py`
     uvicorn.run("api:app", host="0.0.0.0", port=10000, reload=True)
