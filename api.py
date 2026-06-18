@@ -18,11 +18,12 @@ app = FastAPI(
 # This allows your Framer website to fetch data from this Render server
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://sovereignsentrycc.framer.website", "*"], # The * allows local testing too
+    allow_origins=["https://sovereignsentrycc.framer.website", "*"], 
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 # ---------------------------------------------------------
 # ROOT ENDPOINT (The Command & Control Dashboard UI)
 # ---------------------------------------------------------
@@ -73,7 +74,6 @@ async def health_check():
 async def whop_webhook(request: Request):
     """
     Listens for events from the Whop payment gateway
-    (e.g., membership.went_valid, payment.succeeded)
     """
     try:
         payload = await request.json()
@@ -81,18 +81,12 @@ async def whop_webhook(request: Request):
         # Log the incoming payload from Whop to the Render console
         print(f"[WHOP EVENT RECEIVED]: {json.dumps(payload)}")
         
-        # Here is where you will add logic to provision users
-        # based on payload['event'] == 'membership.went_valid'
-        
         return {"status": "success", "message": "Webhook processed successfully"}
         
     except Exception as e:
         print(f"[WEBHOOK ERROR]: {str(e)}")
         raise HTTPException(status_code=400, detail="Error processing webhook payload")
 
-# ---------------------------------------------------------
-# LOCAL EXECUTION BLOCK
-# ---------------------------------------------------------
 # ---------------------------------------------------------
 # C2 DASHBOARD DATA ENDPOINT (Framer will pull from here)
 # ---------------------------------------------------------
@@ -108,7 +102,11 @@ async def get_dashboard_data():
             {"time": "10:14 AM", "type": "Age Probing", "platform": "Roblox", "action": "Flagged"},
             {"time": "09:22 AM", "type": "Platform Migration Request", "platform": "Discord", "action": "Blocked"}
         ]
-    if __name__ == "__main__":
+    }
+
+# ---------------------------------------------------------
+# LOCAL EXECUTION BLOCK
+# ---------------------------------------------------------
+if __name__ == "__main__":
     import uvicorn
-    # This allows you to run the app locally by typing `python api.py`
     uvicorn.run("api:app", host="0.0.0.0", port=10000, reload=True)
